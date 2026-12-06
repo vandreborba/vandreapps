@@ -3,8 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VandreApps - Desenvolvedor de Software</title>
-    <meta name="description" content="Desenvolvedor por hobby criando software útil. Calculadora de Renda Fixa, Controle de FII e Priorizee.">
+    <title>VandreApps · Vandré, Desenvolvedor de Software</title>
+    <meta name="description" content="Apps Android simples, úteis e privados: Calculadora Renda Fixa (4,9★, +4 mil avaliações), Controle de FII, Organizee e Priorizee.">
+    <meta name="theme-color" content="#0f0f23">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23667eea'/%3E%3Ctext x='32' y='45' font-family='Arial' font-size='38' font-weight='700' text-anchor='middle' fill='white'%3EV%3C/text%3E%3C/svg%3E">
+    <link rel="canonical" href="https://vandreapps.top/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="VandreApps · Desenvolvedor de Software">
+    <meta property="og:description" content="Apps Android simples, úteis e privados. Dados no seu dispositivo, sem complicação.">
+    <meta property="og:url" content="https://vandreapps.top/">
+    <meta property="og:image" content="https://vandreapps.top/images/calculadora_renda_fixa.png">
+    <meta name="twitter:card" content="summary">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -118,7 +127,7 @@
 
         .apps-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
             gap: 1.5rem;
         }
 
@@ -239,6 +248,124 @@
             height: 18px;
         }
 
+        a:focus-visible {
+            outline: 2px solid #a5b4fc;
+            outline-offset: 3px;
+        }
+
+        /* Stats */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            padding: 1.75rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .stat span {
+            font-size: 0.85rem;
+            color: #a1a1aa;
+        }
+
+        .badge-new {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 0.15rem 0.6rem;
+            border-radius: 50px;
+            color: #a5b4fc;
+            background: rgba(102, 126, 234, 0.15);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+        }
+
+        /* Open source */
+        .oss-section {
+            padding: 1rem 0 3rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #a1a1aa;
+            max-width: 560px;
+            margin: -1.75rem auto 2.5rem;
+        }
+
+        .oss-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .oss-card {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            padding: 1.25rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            color: inherit;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .oss-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.18);
+            transform: translateY(-3px);
+        }
+
+        .oss-card h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #fff;
+            word-break: break-word;
+        }
+
+        .oss-card p {
+            font-size: 0.9rem;
+            color: #a1a1aa;
+            flex: 1;
+        }
+
+        .oss-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.8rem;
+            color: #a1a1aa;
+        }
+
+        /* Contact */
+        .contact-section {
+            padding: 1rem 0 3rem;
+            text-align: center;
+        }
+
+        .contact-section p {
+            color: #a1a1aa;
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        .contact-section a {
+            color: #c7d2fe;
+        }
+
         /* Footer */
         footer {
             padding: 3rem 0;
@@ -248,7 +375,7 @@
         }
 
         .footer-text {
-            color: #71717a;
+            color: #8b8b96;
             font-size: 0.9rem;
         }
 
@@ -279,6 +406,10 @@
                 flex-direction: column;
                 align-items: center;
             }
+
+            .stats {
+                gap: 1.5rem;
+            }
         }
     </style>
 </head>
@@ -286,22 +417,22 @@
     <header>
         <div class="container">
             <div class="logo">VandreApps</div>
-            <p class="tagline">Desenvolvendo software por hobby</p>
+            <p class="tagline">Software simples, útil e privado</p>
         </div>
     </header>
 
     <main>
         <section class="hero">
             <div class="container">
-                <h1>Olá! Sou Vandré 👋</h1>
-                <p>Desenvolvedor por hobby, criando software no tempo livre. Às vezes também pego alguns freelancers. Gosto de criar soluções úteis, sempre priorizando facilidade de uso e praticidade.</p>
+                <h1>Olá, sou o Vandré</h1>
+                <p>Desenvolvedor de software. Crio aplicativos para Android que resolvem problemas do dia a dia, com foco em praticidade, interface limpa e privacidade: vários funcionam offline e guardam os dados no próprio dispositivo.</p>
                 
                 <div class="social-links">
-                    <a href="mailto:vandreapps@gmail.com" class="social-link">
+                    <a href="mailto:vandreapps@gmail.com" class="social-link" aria-label="Enviar e-mail">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                         </svg>
-                        vandreapps@gmail.com
+                        Contato
                     </a>
                     <a href="https://github.com/vandreborba" target="_blank" rel="noopener noreferrer" class="social-link">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
@@ -313,9 +444,17 @@
             </div>
         </section>
 
+        <div class="container">
+            <div class="stats">
+                <div class="stat"><strong>4</strong><span>apps na Play Store</span></div>
+                <div class="stat"><strong>+4 mil</strong><span>avaliações</span></div>
+                <div class="stat"><strong>4,9 ★</strong><span>melhor nota</span></div>
+            </div>
+        </div>
+
         <section class="apps-section">
             <div class="container">
-                <h2 class="section-title">📱 Meus Apps</h2>
+                <h2 class="section-title">Apps</h2>
                 
                 <div class="apps-grid">
                     <!-- Calculadora Renda Fixa -->
@@ -380,9 +519,7 @@
                             <img src="images/organizee.png" alt="Organizee - Controle de Estoque" class="app-icon-img">
                             <div class="app-info">
                                 <h3>Organizee</h3>
-                                <div class="app-rating">
-                                    ★★★★★ <span>Novo!</span>
-                                </div>
+                                <span class="badge-new">Novo</span>
                             </div>
                         </div>
                         <p class="app-description">
@@ -408,9 +545,7 @@
                             <img src="images/priorizee.png" alt="Priorizee" class="app-icon-img">
                             <div class="app-info">
                                 <h3>Priorizee</h3>
-                                <div class="app-rating">
-                                    ★★★★★ <span>Novo!</span>
-                                </div>
+                                <span class="badge-new">Novo</span>
                             </div>
                         </div>
                         <p class="app-description">
@@ -432,16 +567,71 @@
                 </div>
             </div>
         </section>
+
+        <section class="oss-section" id="open-source" hidden>
+            <div class="container">
+                <h2 class="section-title">Projetos Open Source</h2>
+                <p class="section-subtitle">Código aberto no GitHub.</p>
+                <div class="oss-grid" id="oss-grid"></div>
+            </div>
+        </section>
+
+        <section class="contact-section">
+            <div class="container">
+                <p>Estou aberto a conversar sobre projetos selecionados. Escreva para <a href="mailto:vandreapps@gmail.com">vandreapps@gmail.com</a>.</p>
+            </div>
+        </section>
     </main>
 
     <footer>
         <div class="container">
             <p class="footer-text">
-                © 2025 VandreApps · Feito com ❤️ no Brasil
-                <br>
-                <a href="mailto:vandreapps@gmail.com">vandreapps@gmail.com</a>
+                © <span id="year"></span> VandreApps · Feito no Brasil
             </p>
         </div>
     </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Projetos open source: coloque aqui os nomes dos repositórios públicos
+        // (github.com/vandreborba/<nome>). Descrição, linguagem e estrelas vêm
+        // da API do GitHub. Lista vazia = a seção fica oculta.
+        const OSS_REPOS = [];
+
+        (async () => {
+            if (!OSS_REPOS.length) return;
+            const grid = document.getElementById('oss-grid');
+            const results = await Promise.all(OSS_REPOS.map(name =>
+                fetch(`https://api.github.com/repos/vandreborba/${name}`)
+                    .then(r => (r.ok ? r.json() : null))
+                    .catch(() => null)
+            ));
+            results.filter(Boolean).forEach(repo => {
+                const a = document.createElement('a');
+                a.className = 'oss-card';
+                a.href = repo.html_url;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                const h = document.createElement('h3');
+                h.textContent = repo.name;
+                const p = document.createElement('p');
+                p.textContent = repo.description || '';
+                const m = document.createElement('div');
+                m.className = 'oss-meta';
+                if (repo.language) {
+                    const l = document.createElement('span');
+                    l.textContent = repo.language;
+                    m.appendChild(l);
+                }
+                const st = document.createElement('span');
+                st.textContent = `★ ${repo.stargazers_count}`;
+                m.appendChild(st);
+                a.append(h, p, m);
+                grid.appendChild(a);
+            });
+            if (grid.children.length) document.getElementById('open-source').hidden = false;
+        })();
+    </script>
 </body>
 </html>
