@@ -568,11 +568,37 @@
             </div>
         </section>
 
-        <section class="oss-section" id="open-source" hidden>
+        <section class="oss-section" id="open-source">
             <div class="container">
                 <h2 class="section-title">Projetos Open Source</h2>
-                <p class="section-subtitle">Código aberto no GitHub.</p>
-                <div class="oss-grid" id="oss-grid"></div>
+                <p class="section-subtitle">Código aberto no GitHub, sob licença GPLv3.</p>
+                <div class="oss-grid">
+                    <a class="oss-card" href="https://github.com/vandreborba/pdf_enxuto" target="_blank" rel="noopener noreferrer">
+                        <h3>PDF Enxuto</h3>
+                        <p>Compressor, divisor, conversor de PDF em planilha e OCR. Tudo 100% local, para Linux e Windows, sem conta nem nuvem.</p>
+                        <div class="oss-meta"><span>Flutter · Linux · Windows</span><span>GPLv3</span></div>
+                    </a>
+                    <a class="oss-card" href="https://github.com/vandreborba/simple_scan_pdf" target="_blank" rel="noopener noreferrer">
+                        <h3>Simple Scan PDF</h3>
+                        <p>Scanner de documentos para Android: detecção automática do papel, filtros, OCR local e PDF pesquisável. Sem anúncios, sem conta, sem telemetria.</p>
+                        <div class="oss-meta"><span>Flutter · Android</span><span>GPLv3</span></div>
+                    </a>
+                    <a class="oss-card" href="https://github.com/vandreborba/meu_drive" target="_blank" rel="noopener noreferrer">
+                        <h3>Meu Drive</h3>
+                        <p>Interface amigável para o Syncthing no Android: pastas com nomes claros, estados de sincronização e um gerenciador de arquivos comum.</p>
+                        <div class="oss-meta"><span>Flutter · Android</span><span>GPLv3</span></div>
+                    </a>
+                    <a class="oss-card" href="https://github.com/vandreborba/linux_image_editor" target="_blank" rel="noopener noreferrer">
+                        <h3>Linux Image Editor</h3>
+                        <p>Editor de imagens leve para Linux, com pincel, setas, formas, texto, corte e redimensionamento. Feito para edições rápidas após print screens.</p>
+                        <div class="oss-meta"><span>Flutter · Linux</span><span>GPLv3</span></div>
+                    </a>
+                    <a class="oss-card" href="https://github.com/vandreborba/so_peso" target="_blank" rel="noopener noreferrer">
+                        <h3>Só Peso</h3>
+                        <p>Diário de peso local com gráficos, tendência EMA e backup em JSON. Sem conta, sem nuvem, sem anúncios.</p>
+                        <div class="oss-meta"><span>Flutter · Android · iOS</span><span>GPLv3</span></div>
+                    </a>
+                </div>
             </div>
         </section>
 
@@ -593,45 +619,6 @@
 
     <script>
         document.getElementById('year').textContent = new Date().getFullYear();
-
-        // Projetos open source: coloque aqui os nomes dos repositórios públicos
-        // (github.com/vandreborba/<nome>). Descrição, linguagem e estrelas vêm
-        // da API do GitHub. Lista vazia = a seção fica oculta.
-        const OSS_REPOS = [];
-
-        (async () => {
-            if (!OSS_REPOS.length) return;
-            const grid = document.getElementById('oss-grid');
-            const results = await Promise.all(OSS_REPOS.map(name =>
-                fetch(`https://api.github.com/repos/vandreborba/${name}`)
-                    .then(r => (r.ok ? r.json() : null))
-                    .catch(() => null)
-            ));
-            results.filter(Boolean).forEach(repo => {
-                const a = document.createElement('a');
-                a.className = 'oss-card';
-                a.href = repo.html_url;
-                a.target = '_blank';
-                a.rel = 'noopener noreferrer';
-                const h = document.createElement('h3');
-                h.textContent = repo.name;
-                const p = document.createElement('p');
-                p.textContent = repo.description || '';
-                const m = document.createElement('div');
-                m.className = 'oss-meta';
-                if (repo.language) {
-                    const l = document.createElement('span');
-                    l.textContent = repo.language;
-                    m.appendChild(l);
-                }
-                const st = document.createElement('span');
-                st.textContent = `★ ${repo.stargazers_count}`;
-                m.appendChild(st);
-                a.append(h, p, m);
-                grid.appendChild(a);
-            });
-            if (grid.children.length) document.getElementById('open-source').hidden = false;
-        })();
     </script>
 </body>
 </html>
